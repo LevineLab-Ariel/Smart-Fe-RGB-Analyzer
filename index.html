@@ -1015,7 +1015,7 @@
               <label class="label">Slope, k
                 <input type="number" id="eqSlope" value="-4.2120" step="0.0001">
               </label>
-              <label class="label">Intercept, b (blank)
+              <label class="label">Intercept, b
                 <input type="number" id="eqIntercept" value="82.561" step="0.001">
               </label>
             </div>
@@ -1172,10 +1172,10 @@
         <div class="panel-body stack">
           <div class="sample-fields">
             <label class="label">Sample ID
-              <input id="sampleId" value="Rust sample">
+              <input id="sampleId" value="Test sample 1">
             </label>
             <label class="label">Reference C
-              <input type="number" id="referenceConc" placeholder="optional for agreement" step="0.001">
+              <input type="number" id="referenceConc" placeholder="optional for recovery" step="0.001">
             </label>
           </div>
           <div class="sample-actions">
@@ -1192,7 +1192,7 @@
             <div class="sample-result">
               <div class="result-cell" id="groupConcCell"><b>Estimated C</b><span id="groupConc">-</span></div>
               <div class="result-cell"><b>SD / RSD</b><span id="groupPrecision">-</span></div>
-              <div class="result-cell"><b>Agreement</b><span id="groupAgreement">Ref not set</span></div>
+              <div class="result-cell"><b>Recovery</b><span id="groupAgreement">Ref not set</span></div>
             </div>
             <div id="groupFlags" class="tight"></div>
           </div>
@@ -1233,7 +1233,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Group</th><th>n</th><th>Mean C</th><th>SD</th><th>Agreement</th></tr>
+                <tr><th>Group</th><th>n</th><th>Mean C</th><th>SD</th><th>Recovery (%)</th></tr>
               </thead>
               <tbody id="storedRows">
                 <tr><td colspan="5">No stored groups.</td></tr>
@@ -1242,7 +1242,7 @@
           </div>
 
           <div class="method-note">
-            <b>Notice &amp; Methodology Scope:</b> This browser-based application functions strictly as a <b>semi-quantitative analyzer</b> designed for the localized estimation of total iron ions via recorded RGB colorimetric values. It is optimized as a lightweight supporting tool for rapid point-of-care screen monitoring. For absolute certified analytical precision and full empirical quantification, high-tier validated laboratory instrumentation (e.g., ICP-MS, Atomic Absorption Spectroscopy) remains strongly recommended.
+            <b>Notice &amp; Methodology Scope:</b> This browser-based application is designed for <b>semi-quantitative estimation of Fe(III)-equivalent concentrations</b> from RGB intensity measurements using an appropriate calibration model. It serves as a lightweight supporting tool for rapid screening and is not intended to replace validated laboratory analytical methods.
           </div>
         </div>
       </section>
@@ -1776,11 +1776,12 @@
       }
       state.groupCounter += 1;
       const groupId = "Group_" + state.groupCounter;
+      const sampleId = el("sampleId").value.trim() || "Test sample " + state.groupCounter;
       const refValue = el("referenceConc").value === "" ? null : Number(el("referenceConc").value);
       const vals = state.currentSpots.map((s) => s.estimatedConc);
       const summary = {
         groupId,
-        sampleId: el("sampleId").value || groupId,
+        sampleId,
         n: state.currentSpots.length,
         meanConc: mean(vals),
         sdConc: sd(vals),
@@ -1788,11 +1789,12 @@
         referenceConc: refValue,
         agreementPercent: refValue ? mean(vals) / refValue * 100 : null,
         meanSignal: mean(state.currentSpots.map((s) => s.signal)),
-        spots: state.currentSpots.map((s, i) => ({ ...s, group: groupId, id: groupId + "_Spot_" + (i + 1) })),
+        spots: state.currentSpots.map((s, i) => ({ ...s, group: groupId, sampleId, id: groupId + "_Spot_" + (i + 1) })),
         storedAt: new Date().toISOString()
       };
       state.storedGroups.push(summary);
       state.currentSpots = [];
+      el("sampleId").value = "Test sample " + (state.groupCounter + 1);
       renderSpots();
       updateGroupSummary();
       renderStoredGroups();
@@ -1819,6 +1821,7 @@
       if (!confirm("Clear all stored sample groups?")) return;
       state.storedGroups = [];
       state.groupCounter = 0;
+      if (!state.currentSpots.length) el("sampleId").value = "Test sample 1";
       renderStoredGroups();
     }
 
@@ -1840,7 +1843,7 @@
         ["R2", model && model.r2 !== null ? model.r2 : ""],
         [],
         ["GROUP SUMMARY"],
-        ["Group ID", "Sample ID", "n", "Reference C", "Mean C", "SD", "RSD (%)", "Agreement (%)", "Mean signal"]
+        ["Group ID", "Sample ID", "n", "Reference C", "Mean C", "SD", "RSD (%)", "Recovery (%)", "Mean signal"]
       ];
       state.storedGroups.forEach((g) => {
         summary.push([g.groupId, g.sampleId, g.n, g.referenceConc ?? "", g.meanConc, g.sdConc, g.rsdPercent, g.agreementPercent ?? "", g.meanSignal]);
@@ -1915,6 +1918,7 @@
       state.currentSpots = [];
       state.storedGroups = [];
       state.groupCounter = 0;
+      el("sampleId").value = "Test sample 1";
       clearImage();
       updateModelUI();
       renderStandards();
