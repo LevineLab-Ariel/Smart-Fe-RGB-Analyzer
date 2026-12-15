@@ -1,29 +1,64 @@
 # Smart Fe-RGB Analyzer
 
-A browser-based tool for estimating Fe(III)-equivalent concentrations from image RGB measurements using a linear calibration model.
+A browser-based tool for estimating Fe(III)-equivalent concentrations from RGB measurements of fluorescent paper strips using a linear calibration model.
+
+**[Open the analyzer](https://levinelab-ariel.github.io/Smart-Fe-RGB-Analyzer/)** · [Research group](https://github.com/LevineLab-Ariel) · [Report an issue](https://github.com/LevineLab-Ariel/Smart-Fe-RGB-Analyzer/issues)
+
+## Application preview
+
+<p align="center">
+  <img src="assets/fe-measurement.png" width="320" alt="Smartphone-based RGB measurement of fluorescent paper strips">
+  <img src="assets/fe-results.png" width="320" alt="Concentration estimation and recovery analysis">
+</p>
+
+*Representative smartphone screenshots showing RGB extraction and quantitative analysis of fluorescent paper strips.*
 
 ## Features
 
-- Read the mean and standard deviation of the R, G, and B channels in a centered image region.
-- Choose Average RGB (the default), R, G, B, or luminance as the analytical signal.
-- Enter a validated linear calibration equation or fit a line from measured standards.
-- Capture repeated spots and review their estimated concentration, SD, and RSD.
-- Enter an optional reference concentration to display direct recovery (`measured concentration / reference concentration × 100%`).
-- Copy a TSV report or download an Excel report. If the online Excel library is unavailable, the download falls back to TSV.
+- Extraction of mean RGB values and standard deviations from a selected region of interest (ROI).
+- Selection of Average RGB, R, G, B, or luminance as the analytical signal.
+- Linear calibration using an existing equation or measured standards.
+- Replicate measurements and statistical analysis, including SD and RSD.
+- Direct recovery calculations using a reference concentration.
+- Data export in Excel or TSV format.
 
 ## How to use
 
-1. Open `index.html` in a browser.
-2. Select the signal and activate your validated calibration equation, or capture standards and fit a model.
-3. Upload a photo. Pan and zoom until the spot is centered in the square region of interest (ROI).
-4. Capture each spot, then store the group to summarize repeated measurements.
-5. Copy or download the report.
+1. Open the analyzer in a web browser.
+2. Select the analytical signal and activate the appropriate calibration equation, or fit a linear model using measured standards.
+3. Upload an image and pan or zoom until the sensing spot is centered within the ROI.
+4. Select **Capture** for each replicate measurement.
+5. Enter the reference concentration, if applicable, and select **Store** to save the measurement group.
+6. Copy or download the analytical report.
 
-The displayed equation `Y = −4.2120C + 82.561` and concentration range `0–10` are the values prefilled in this HTML file. Check that the signal, equation, range, and concentration unit match your experiment before using the calculated concentrations.
+## Measurement settings
 
-## Image measurement note
+| Parameter | Default setting |
+| --- | --- |
+| Analytical signal | Average RGB |
+| Signal calculation | Y = (R + G + B) / 3 |
+| Region of interest | 60 × 60 displayed pixels |
+| Calibration equation | Y = −4.2120 × C + 82.561 |
+| Calibration range | 0–10 mM |
 
-This version measures a **60 × 60 pixel region on the displayed browser canvas**. Zooming changes which source-image pixels fall inside that region. Use the same browser and image-display procedure for standards and samples. This version does not provide the original-image-pixel ROI or blank-subtracted spike recovery used by the separate Amiloride–Hg(II) analyzer.
+The prefilled calibration parameters correspond to the Fe(III) sensing application. Users should verify the calibration equation, concentration units, and working range for their specific experimental conditions.
 
-**Developed by Jiawei Liu in the Levine Research Group at Ariel University.**
+## Recovery calculation
 
+Direct recovery is calculated using the mean estimated concentration and the reference concentration.
+
+`Recovery (%) = (C_measured / C_reference) × 100`
+
+## Image measurement and reproducibility
+
+The analyzer measures a 60 × 60 pixel region on the displayed browser canvas. Zooming changes the area sampled in the original photograph.
+
+Consistent imaging conditions, browser settings, magnification, and ROI placement should be maintained for standards and samples.
+
+## Related software
+
+[LevineLab RGB Analyzer](https://github.com/LevineLab-Ariel/LevineLab-RGB-Analyzer) supports original-image-pixel measurements and blank-corrected spike recovery calculations.
+
+## Credits
+
+Developed by **Jiawei Liu** in the Levine Research Group, Department of Chemical Sciences, Ariel University, Israel.
