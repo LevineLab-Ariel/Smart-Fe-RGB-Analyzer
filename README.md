@@ -41,7 +41,17 @@ A browser-based tool for estimating Fe(III)-equivalent concentrations from RGB m
 | Calibration equation | Y = −4.2120 × C + 82.561 |
 | Calibration range | 0–10 mM |
 
-The prefilled calibration parameters correspond to the Fe(III) sensing application. Users should verify the calibration equation, concentration units, and working range for their specific experimental conditions.
+The prefilled calibration equation corresponds to the Fe(III)
+calibration for compound 2-loaded paper strips under the
+experimental conditions of the associated study.
+
+For compound 1-loaded paper strips or matrix-matched
+measurements, the appropriate calibration equation should
+be entered before analysis.
+
+Users should verify the analytical signal, calibration equation,
+concentration units, and working range for their specific
+experimental conditions.
 
 ## Recovery calculation
 
@@ -54,6 +64,32 @@ Direct recovery is calculated using the mean estimated concentration and the ref
 The analyzer measures a 60 × 60 pixel region on the displayed browser canvas. Zooming changes the area sampled in the original photograph.
 
 Consistent imaging conditions, browser settings, magnification, and ROI placement should be maintained for standards and samples.
+
+## Research application
+
+The Smart Fe-RGB Analyzer was developed for the analysis
+of fluorescent paper strips containing aminopenicillin-derived
+pyrazinone fluorophores.
+
+Its applications include the estimation of Fe(III)-equivalent
+concentrations in diluted commercial ferric chloride etchant
+and synthetic acid mine drainage samples using appropriate
+calibration equations.
+
+The analyzer is intended for research and semi-quantitative
+screening applications.
+
+## Software dependencies
+
+The analyzer is implemented using HTML, CSS, and JavaScript
+and runs directly in a modern web browser.
+
+Excel export is supported by
+[SheetJS Community Edition](https://sheetjs.com/) (version 0.20.3),
+loaded from the official SheetJS CDN.
+
+If the Excel library is unavailable, the report can be
+exported in TSV format.
 
 ## Related software
 
