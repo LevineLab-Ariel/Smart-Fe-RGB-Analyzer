@@ -1004,7 +1004,7 @@
 
           <div class="mode-panel active" id="mode-equation">
             <label class="label">Equation text
-              <input id="equationText" value="Y = -4.2120C + 82.561" readonly>
+              <input id="equationText" value="Y = -5.0000C + 100.000" readonly>
             </label>
             <div class="equation-param-row">
               <label class="label">Model
@@ -1013,10 +1013,10 @@
                 </select>
               </label>
               <label class="label">Slope, k
-                <input type="number" id="eqSlope" value="-4.2120" step="0.0001">
+                <input type="number" id="eqSlope" value="-5" step="0.0001">
               </label>
               <label class="label">Intercept, b
-                <input type="number" id="eqIntercept" value="82.561" step="0.001">
+                <input type="number" id="eqIntercept" value="100" step="0.001">
               </label>
             </div>
             <div class="equation-action-row">
@@ -1075,6 +1075,10 @@
             </button>
           </div>
 
+          <div class="method-note" id="syntheticCalibrationNote">
+            <strong>Synthetic calibration for demonstration purposes only.</strong><br>
+            Enter your own calibration equation or fit measured standards before analyzing experimental samples.
+          </div>
           <div class="model-box" id="activeModelBox">
             <div class="model-line model-primary"><b>Active</b><span class="mono" id="activeEquation">None</span></div>
             <div class="model-meta">
@@ -1547,7 +1551,10 @@
       el("activeEquation").textContent = "Y = " + fmt(m.k, 4) + "C " + sign + " " + fmt(Math.abs(m.b), 3);
       el("activeRange").textContent = fmt(m.cMin, 2) + " to " + fmt(m.cMax, 2);
       el("activeMode").textContent = m.mode;
-      setFlag(el("modelFlag"), "Model active", "ok");
+      const synthetic = m.mode === "Equation import" &&
+        m.k === Number(el("eqSlope").defaultValue) &&
+        m.b === Number(el("eqIntercept").defaultValue);
+      setFlag(el("modelFlag"), synthetic ? "Synthetic demo" : "Model active", synthetic ? "warn" : "ok");
       el("captureSample").disabled = false;
     }
 

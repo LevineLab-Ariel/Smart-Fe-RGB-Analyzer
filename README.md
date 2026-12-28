@@ -1,17 +1,17 @@
 # Smart Fe-RGB Analyzer
 
-A browser-based tool for estimating Fe(III)-equivalent concentrations from RGB measurements of fluorescent paper strips using a linear calibration model.
+A browser-based tool for estimating Fe(III)-equivalent concentrations from RGB measurements of paper-based sensors using a linear calibration model.
 
 **[Open the analyzer](https://levinelab-ariel.github.io/Smart-Fe-RGB-Analyzer/)** · [Research group](https://github.com/LevineLab-Ariel) · [Report an issue](https://github.com/LevineLab-Ariel/Smart-Fe-RGB-Analyzer/issues)
 
 ## Application preview
 
 <p align="center">
-  <img src="assets/fe-measurement.png" width="320" alt="Smartphone-based RGB measurement of fluorescent paper strips">
-  <img src="assets/fe-results.png" width="320" alt="Concentration estimation and recovery analysis">
+  <img src="assets/fe-measurement.png" width="320" alt="Mobile analyzer displaying a synthetic test image and its RGB measurements">
+  <img src="assets/fe-results.png" width="320" alt="Mobile analyzer showing the synthetic concentration and recovery results">
 </p>
 
-*Representative smartphone screenshots showing RGB extraction and quantitative analysis of fluorescent paper strips.*
+*Mobile screenshots from the analyzer using the synthetic test image below.*
 
 ## Features
 
@@ -31,6 +31,23 @@ A browser-based tool for estimating Fe(III)-equivalent concentrations from RGB m
 5. Enter the reference concentration, if applicable, and select **Store** to save the measurement group.
 6. Copy or download the analytical report.
 
+## Try the synthetic example
+
+Download the original [demo sample PNG](assets/demo-sample.png) using the download icon on its file page.
+
+1. Leave **Average RGB** selected and choose **Activate** with the prefilled equation. The calibration status reads **Synthetic demo**.
+2. Choose **Upload image**, open the demo PNG, then choose **Fit image**. Keep the 60 × 60 ROI completely inside the center disk.
+3. Enter `5.00` in **Reference C** and choose **Capture**. Choose **Store** to save the result.
+
+| Measurement | Expected result |
+| --- | --- |
+| Mean R, G, B | 40, 70, 115 |
+| Average RGB | 75.00 |
+| Estimated concentration | 5.000 mM |
+| Recovery | 100.0% |
+
+This digital simulation checks ROI sampling and arithmetic.
+
 ## Measurement settings
 
 | Parameter | Default setting |
@@ -38,20 +55,13 @@ A browser-based tool for estimating Fe(III)-equivalent concentrations from RGB m
 | Analytical signal | Average RGB |
 | Signal calculation | Y = (R + G + B) / 3 |
 | Region of interest | 60 × 60 displayed pixels |
-| Calibration equation | Y = −4.2120 × C + 82.561 |
+| Synthetic calibration equation | Y = −5.0000 × C + 100.000 |
 | Calibration range | 0–10 mM |
+| R² (optional) | Blank |
 
-The prefilled calibration equation corresponds to the Fe(III)
-calibration for compound 2-loaded paper strips under the
-experimental conditions of the associated study.
+The prefilled equation uses synthetic coefficients for demonstration. To reproduce results from a study, enter the calibration equation reported in that paper and match its analytical signal, concentration units, working range, and imaging conditions. For a new experiment, enter a validated equation or fit your own measured standards.
 
-For compound 1-loaded paper strips or matrix-matched
-measurements, the appropriate calibration equation should
-be entered before analysis.
-
-Users should verify the analytical signal, calibration equation,
-concentration units, and working range for their specific
-experimental conditions.
+For a linear equation `Y = kC + b`, the analyzer estimates concentration as `C = (Y − b) / k`.
 
 ## Recovery calculation
 
@@ -67,17 +77,7 @@ Consistent imaging conditions, browser settings, magnification, and ROI placemen
 
 ## Research application
 
-The Smart Fe-RGB Analyzer was developed for the analysis
-of fluorescent paper strips containing aminopenicillin-derived
-pyrazinone fluorophores.
-
-Its applications include the estimation of Fe(III)-equivalent
-concentrations in diluted commercial ferric chloride etchant
-and synthetic acid mine drainage samples using appropriate
-calibration equations.
-
-The analyzer is intended for research and semi-quantitative
-screening applications.
+The analyzer supports research and semi-quantitative screening of paper-based Fe(III) sensors using a calibration appropriate to the sensor, sample matrix, and imaging setup.
 
 ## Software dependencies
 
